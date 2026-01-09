@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Consumption Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💧 Water Consumption Tracker</h1>
+            <p class="subtitle">Stay hydrated, stay healthy!</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Today's Summary -->
+            <div class="summary-card">
+                <h2>Today's Total</h2>
+                <div class="total-display">
+                    <span class="amount" id="totalAmount">0</span>
+                    <span class="unit">ml</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="goal-text">Goal: <span id="goalAmount">2000</span> ml</p>
+            </div>
+
+            <!-- Add Water Consumption Form -->
+            <div class="add-water-card">
+                <h2>Add Water Consumption</h2>
+                <form id="waterForm">
+                    <div class="form-group">
+                        <label for="amount">Amount (ml)</label>
+                        <input type="number" id="amount" min="1" step="1" placeholder="Enter amount in ml" required>
+                    </div>
+                    <div class="quick-add-buttons">
+                        <button type="button" class="quick-btn" data-amount="250">250ml</button>
+                        <button type="button" class="quick-btn" data-amount="500">500ml</button>
+                        <button type="button" class="quick-btn" data-amount="750">750ml</button>
+                        <button type="button" class="quick-btn" data-amount="1000">1000ml</button>
+                    </div>
+                    <button type="submit" class="submit-btn">Add Water</button>
+                </form>
+            </div>
+
+            <!-- Today's Entries -->
+            <div class="entries-card">
+                <h2>Today's Entries</h2>
+                <div id="entriesList" class="entries-list">
+                    <p class="empty-message">No entries yet today. Start tracking your water intake!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Button (Bottom Right) -->
+    <button class="settings-btn" id="settingsBtn" title="Set Goal">
+        <span class="btn-text">Set your goal</span>
+        <span class="btn-icon">🏆</span>
+    </button>
+
+    <!-- Goal Settings Dialog -->
+    <div class="dialog-overlay" id="dialogOverlay">
+        <div class="dialog-box">
+            <div class="dialog-header">
+                <h3>Set Daily Goal</h3>
+                <button class="close-btn" id="closeDialog">&times;</button>
+            </div>
+            <div class="dialog-body">
+                <div class="form-group">
+                    <label for="goalInput">Daily Water Goal (ml)</label>
+                    <input type="number" id="goalInput" min="100" step="100" placeholder="Enter goal amount" required>
+                </div>
+                <div class="quick-goal-buttons">
+                    <button type="button" class="quick-goal-btn" data-goal="1500">1500ml</button>
+                    <button type="button" class="quick-goal-btn" data-goal="2000">2000ml</button>
+                    <button type="button" class="quick-goal-btn" data-goal="2500">2500ml</button>
+                    <button type="button" class="quick-goal-btn" data-goal="3000">3000ml</button>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button class="cancel-btn" id="cancelBtn">Cancel</button>
+                <button class="save-btn" id="saveGoalBtn">Save Goal</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
